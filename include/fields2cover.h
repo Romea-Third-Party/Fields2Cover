@@ -59,7 +59,10 @@
 #include "fields2cover/route_planning/spiral_order.h"
 #include "fields2cover/route_planning/custom_order.h"
 
+#include "fields2cover/config.h"
+#if F2C_WITH_ORTOOLS
 #include "fields2cover/route_planning/route_planner_base.h"
+#endif
 
 #include "fields2cover/path_planning/turning_base.h"
 #include "fields2cover/path_planning/dubins_curves.h"
@@ -151,6 +154,7 @@ struct Options {
   PPAlg pp_alg {PPAlg::DUBINS};
 };
 
+#if F2C_WITH_ORTOOLS
 F2CRoute planCovRoute(const F2CRobot& robot, const F2CCell& cell,
     const Options& opt = Options());
 F2CRoute planCovRoute(const F2CRobot& robot, const F2CCells& cells,
@@ -167,6 +171,7 @@ F2CPath planCovPath(const F2CRobot& robot, const F2CField& field,
     bool local_crs);
 F2CPath planCovPath(const F2CRobot& robot, const F2CField& field,
     const Options& opt = Options(), bool local_crs = true);
+#endif
 
 }  // namespace f2c
 

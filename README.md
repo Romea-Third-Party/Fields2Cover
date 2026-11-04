@@ -37,7 +37,47 @@ Fields2Cover is an open-source C++ library with Python bindings that solves the 
 
 ## Quick Start
 
-Fields2Cover builds on GDAL, GEOS and OR-tools, which need to be installed first (details in the [installation guide](https://fields2cover.github.io/source/installation.html)):
+### Private OR-Tools in this ROS workspace
+
+`F2C_WITH_ORTOOLS=ON` enables optimized route planning by default. To omit the
+solver and all of its private dependencies:
+
+```bash
+colcon build --packages-select fields2cover --cmake-args -DF2C_WITH_ORTOOLS=OFF
+```
+
+This keeps Boustrophedon, Snake, Spiral and CustomOrder, all turn planners, and
+their Python bindings. `RP_RoutePlannerBase`, `planCovRoute` and `planCovPath`
+are unavailable in this mode. C++ code can check `F2C_WITH_ORTOOLS` from
+`fields2cover/config.h`, Python code can check `fields2cover.HAS_ORTOOLS`, and
+CMake consumers can check `Fields2Cover_WITH_ORTOOLS`. Solver-dependent tests
+and examples are excluded; the route-planning tutorial keeps its classical
+patterns. `F2C_ISOLATE_ORTOOLS` has no effect when the solver is disabled.
+
+`F2C_ISOLATE_ORTOOLS=ON` (the default in this checkout) requires a shared
+Fields2Cover library. It builds OR-Tools 9.9 directly from Google's sources;
+the ROS `ortools_vendor` package is not used.
+OR-Tools, Protobuf and Abseil are embedded with private symbols in
+`libFields2Cover.so`; consumers and Python bindings use the Fields2Cover API.
+The installed Fields2Cover target does not export the private dependency targets
+or headers. Eigen is selected from `/usr/share/eigen3/cmake` for Fields2Cover,
+steering_functions and OR-Tools. This mode uses an ELF version script and
+currently supports Linux.
+
+```bash
+colcon build --packages-select fields2cover
+source install/setup.bash
+```
+
+The colcon environment hook removes legacy `opt/ortools_vendor` paths injected
+by a ROS underlay; it adds no private dependency paths. Open a fresh terminal,
+source ROS and this workspace, and regenerate old consumer CMake caches after
+switching from the globally exposed vendor. When building with another shared OR-Tools
+installation or on another platform, set `-DF2C_ISOLATE_ORTOOLS=OFF` to retain
+the upstream linking behavior.
+
+Fields2Cover requires system GDAL, GEOS and Eigen. Install OR-tools separately
+only when using the non-isolated mode (details in the [installation guide](https://fields2cover.github.io/source/installation.html)):
 
 ```bash
 # Ubuntu

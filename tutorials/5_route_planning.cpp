@@ -9,7 +9,10 @@
 #include <iostream>
 
 int main() {
+  f2c::hg::ConstHL const_hl;
+  f2c::sg::BruteForce bf;
 
+#if F2C_WITH_ORTOOLS
   std::cout << "####### Tutorial 5.1 Route planning for all swaths ######" << std::endl;
 
   F2CRobot robot_c (1.0);
@@ -26,11 +29,9 @@ int main() {
         }));
   cells_c *= 3e1;
 
-  f2c::hg::ConstHL const_hl;
   F2CCells mid_hl_c = const_hl.generateHeadlands(cells_c, 1.5 * robot_c.getWidth());
   F2CCells no_hl_c = const_hl.generateHeadlands(cells_c, 3.0 * robot_c.getWidth());
 
-  f2c::sg::BruteForce bf;
   F2CSwathsByCells swaths_c = bf.generateSwaths(M_PI/2.0, robot_c.getCovWidth(), no_hl_c);
 
   f2c::rp::RoutePlannerBase route_planner;
@@ -54,6 +55,7 @@ int main() {
 
 
 
+#endif
   std::cout << "####### Tutorial 5.2 Known Patterns ######" << std::endl;
 
 

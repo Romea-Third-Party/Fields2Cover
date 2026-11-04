@@ -3,6 +3,8 @@
 #pragma SWIG nowarn=315,317,320,362,503,509
 
 %module fields2cover
+%include "fields2cover/config.h"
+%constant bool HAS_ORTOOLS = F2C_WITH_ORTOOLS;
  %include <std_string.i>
  %include <std_shared_ptr.i>
  %include <stdint.i>
@@ -331,7 +333,9 @@ DEFINE_PP_COSTS(BaseObjective<f2c::obj::PPObjective>, computeCostWithMinimizingS
 // %ignore f2c::rp::RoutePlannerBase::createShortestGraph;
 // %ignore f2c::rp::RoutePlannerBase::createCoverageGraph;
 %rename(RP_RoutePlannerBase) f2c::rp::RoutePlannerBase;
+#if F2C_WITH_ORTOOLS
 %include "fields2cover/route_planning/route_planner_base.h"
+#endif
 
 
 %rename(PP_Turning_base_class) f2c::pp::TurningBase;

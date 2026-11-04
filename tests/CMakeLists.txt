@@ -8,6 +8,10 @@ file(
   GLOB_RECURSE TEST_SOURCES
   LIST_DIRECTORIES false unittests.cpp cpp/*/*.cpp cpp/*/*/*.cpp
 )
+if(NOT F2C_WITH_ORTOOLS)
+  list(REMOVE_ITEM TEST_SOURCES
+    "${CMAKE_CURRENT_SOURCE_DIR}/cpp/route_planning/route_planner_base_test.cpp")
+endif()
 
 add_executable(unittests ${TEST_SOURCES})
 
@@ -34,7 +38,7 @@ add_test(
   COMMAND unittests
   WORKING_DIRECTORY ${UNIT_TEST_BIN_OUTPUT_DIR}
 )
-add_dependencies(check unittests)
+add_dependencies(fields2cover_check unittests)
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
   set(GCOVR_ADDITIONAL_ARGS

@@ -7,6 +7,8 @@
 import pytest
 import fields2cover as f2c
 
+pytestmark = pytest.mark.skipif(not f2c.HAS_ORTOOLS, reason="Built without OR-Tools")
+
 def near(a, b):
   assert pytest.approx(a) == pytest.approx(b)
 

@@ -1,0 +1,4 @@
+#pragma once
+
+// Availability of optimized route planning in this Fields2Cover build.
+#cmakedefine01 F2C_WITH_ORTOOLS

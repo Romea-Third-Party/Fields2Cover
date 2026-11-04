@@ -23,6 +23,7 @@ swig_add_library(fields2cover_python
 )
 target_include_directories(fields2cover_python PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/../../include
+  ${PROJECT_BINARY_DIR}/include
 )
 # Pass the target's include directories to swig -I (UseSWIG opt-in).
 set_property(TARGET fields2cover_python PROPERTY SWIG_USE_TARGET_INCLUDE_DIRECTORIES TRUE)

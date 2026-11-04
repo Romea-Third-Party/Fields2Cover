@@ -1,0 +1,15 @@
+{
+  global:
+    extern "C++" {
+      f2c::*;
+    };
+    _ZTIN3f2c*;
+    _ZTSN3f2c*;
+    _ZTVN3f2c*;
+    _ZTTN3f2c*;
+    _ZTCN3f2c*;
+    _ZTh*N3f2c*;
+    _ZTv*N3f2c*;
+    _ZTc*N3f2c*;
+  local: *;
+};

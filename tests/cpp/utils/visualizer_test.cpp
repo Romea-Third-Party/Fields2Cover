@@ -39,6 +39,7 @@ F2CCell create_polygon(void) {
   return poly;
 }
 
+#if F2C_WITH_ORTOOLS
 TEST(fields2cover_utils_visualizer, save_Route_and_Path) {
   F2CCells cells {
     F2CCell(F2CLinearRing({
@@ -103,6 +104,8 @@ TEST(fields2cover_utils_visualizer, save_Route_and_Path) {
   f2c::Visualizer::save("test_fig/path.png");
   EXPECT_TRUE(checkIfFileExists("test_fig/path.png"));
 }
+
+#endif
 
 TEST(fields2cover_utils_visualizer, save_Cell) {
   F2CLinearRing ring1(std::vector<F2CPoint>(

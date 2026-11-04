@@ -6,6 +6,9 @@
 
 import math
 import fields2cover as f2c
+
+if not f2c.HAS_ORTOOLS:
+    raise SystemExit("This tutorial requires F2C_WITH_ORTOOLS=ON")
 import os
 DATA_PATH = os.path.dirname(os.path.realpath(__file__))+"/" + 2 * "../"+"data/";
 

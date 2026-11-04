@@ -7,6 +7,8 @@
 #pragma once
 #ifndef FIELDS2COVER_ROUTE_PLANNING_ROUTE_PLANNING_BASE_H_
 #define FIELDS2COVER_ROUTE_PLANNING_ROUTE_PLANNING_BASE_H_
+#include "fields2cover/config.h"
+#if F2C_WITH_ORTOOLS
 
 #include <vector>
 #include <map>
@@ -96,5 +98,6 @@ class RoutePlannerBase {
 
 }  // namespace f2c::rp
 
+#endif  // F2C_WITH_ORTOOLS
 #endif  // FIELDS2COVER_ROUTE_PLANNING_ROUTE_PLANNING_BASE_H_
 

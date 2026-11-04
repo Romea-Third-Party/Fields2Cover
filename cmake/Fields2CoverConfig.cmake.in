@@ -1,5 +1,7 @@
 @PACKAGE_INIT@
 
+set(Fields2Cover_WITH_ORTOOLS @F2C_WITH_ORTOOLS@)
+
 include("${CMAKE_CURRENT_LIST_DIR}/Fields2CoverTargets.cmake")
 
 include(CMakeFindDependencyMacro)

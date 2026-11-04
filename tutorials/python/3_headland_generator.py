@@ -8,6 +8,9 @@
 import math
 import fields2cover as f2c
 
+if not f2c.HAS_ORTOOLS:
+    raise SystemExit("This tutorial requires F2C_WITH_ORTOOLS=ON")
+
 rand = f2c.Random(42);
 robot = f2c.Robot(2.0, 26.0);
 field = rand.generateRandField(1e4, 5);

@@ -7,6 +7,9 @@
 import math
 import fields2cover as f2c
 
+if not f2c.HAS_ORTOOLS:
+    raise SystemExit("This tutorial requires F2C_WITH_ORTOOLS=ON")
+
 print("####### Tutorial 7.1 Why and when decompose ######")
 
 cells = f2c.Cells(f2c.Cell(f2c.LinearRing(f2c.VectorPoint([
