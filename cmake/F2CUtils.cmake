@@ -98,15 +98,27 @@ function(f2c_declare_dependencies)
     GIT_REPOSITORY https://github.com/Fields2Cover/steering_functions.git
     GIT_TAG 13e3f5658144b3832fb1eb31a0e2f5a3cbf57db9
   )
-  FetchContent_Declare(matplot FETCHCONTENT_UPDATES_DISCONNECTED
-    GIT_REPOSITORY https://github.com/alandefreitas/matplotplusplus.git
-    GIT_TAG 5d01eb3695b07634a2b6642fd423740dea9b026c
-  )
+  FetchContent_MakeAvailable(steering_functions)
 
-  FetchContent_Declare(json FETCHCONTENT_UPDATES_DISCONNECTED
-    GIT_REPOSITORY https://github.com/nlohmann/json.git
-    GIT_TAG 4424a0fcc1c7fa640b5c87d26776d99150dacd10
-  )
+  if(F2C_WITH_VISUALIZATION)
+    FetchContent_Declare(matplot FETCHCONTENT_UPDATES_DISCONNECTED
+      GIT_REPOSITORY https://github.com/alandefreitas/matplotplusplus.git
+      GIT_TAG 5d01eb3695b07634a2b6642fd423740dea9b026c
+    )
+    FetchContent_MakeAvailable(matplot)
+  else()
+    message(STATUS "Matplot++ visualization disabled")
+  endif()
 
-  FetchContent_MakeAvailable(steering_functions matplot json)
+  find_package(nlohmann_json 3.10.5 CONFIG QUIET)
+  set(F2C_JSON_FROM_SYSTEM ${nlohmann_json_FOUND} PARENT_SCOPE)
+  if(nlohmann_json_FOUND)
+    message(STATUS "Using system nlohmann_json ${nlohmann_json_VERSION}")
+  else()
+    FetchContent_Declare(json FETCHCONTENT_UPDATES_DISCONNECTED
+      GIT_REPOSITORY https://github.com/nlohmann/json.git
+      GIT_TAG 4424a0fcc1c7fa640b5c87d26776d99150dacd10
+    )
+    FetchContent_MakeAvailable(json)
+  endif()
 endfunction()

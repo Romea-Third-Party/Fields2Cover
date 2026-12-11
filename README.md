@@ -37,6 +37,19 @@ Fields2Cover is an open-source C++ library with Python bindings that solves the 
 
 ## Quick Start
 
+### Optional visualization and system JSON
+
+`F2C_WITH_VISUALIZATION=ON` preserves plotting through Matplot++ by default.
+Use `-DF2C_WITH_VISUALIZATION=OFF` for a compute-only build: Matplot++ is neither
+downloaded nor built, and `f2c::Visualizer`, visualization tests and tutorials
+are omitted. Other algorithms and Python bindings remain available. Check
+`F2C_WITH_VISUALIZATION` in C++, `fields2cover.HAS_VISUALIZATION` in Python, or
+`Fields2Cover_WITH_VISUALIZATION` in CMake before using plotting helpers.
+Tests without visualization do not require Gnuplot.
+
+The build prefers an installed `nlohmann_json` version 3.10.5 or newer
+(`nlohmann-json3-dev` on Ubuntu), with a source fallback to 3.11.3 when absent.
+
 ### Private OR-Tools in this ROS workspace
 
 `F2C_WITH_ORTOOLS=ON` enables optimized route planning by default. To omit the

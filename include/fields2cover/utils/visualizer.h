@@ -9,6 +9,9 @@
 #define FIELDS2COVER_UTILS_VISUALIZER_H_
 
 
+#include "fields2cover/config.h"
+#if F2C_WITH_VISUALIZATION
+
 #include <vector>
 #include <string>
 #include <type_traits>
@@ -151,4 +154,5 @@ void Visualizer::plot(
 }  // namespace f2c
 
 
+#endif  // F2C_WITH_VISUALIZATION
 #endif  // FIELDS2COVER_UTILS_VISUALIZER_H_

@@ -17,6 +17,7 @@ option(BUILD_DOC "Build Documentation" OFF)
 option(BUILD_SHARED_LIBS "Build shared library(.so)" ON)
 option(USE_ORTOOLS_RELEASE "Get or-tools from release tarball" OFF)
 option(USE_ORTOOLS_FETCH_SRC "Get or-tools from source" OFF)
+option(F2C_WITH_VISUALIZATION "Enable Matplot++ visualization" ON)
 option(F2C_WITH_ORTOOLS "Enable OR-Tools route optimization" ON)
 option(F2C_ISOLATE_ORTOOLS "Embed static OR-Tools with private symbols (Linux)" ON)
 
@@ -50,9 +51,12 @@ list(PREPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake/Modules")
 
 
 # Dependencies
+include(GNUInstallDirs)
 find_package(TinyXML2 REQUIRED)
 find_package(Threads REQUIRED)
-find_package(Gnuplot)
+if(F2C_WITH_VISUALIZATION)
+  find_package(Gnuplot)
+endif()
 find_package(GDAL 3.0 REQUIRED)
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   # Keep every component, including the embedded solver, on Ubuntu's Eigen.
@@ -89,6 +93,11 @@ if(NOT F2C_WITH_ORTOOLS)
     "${CMAKE_CURRENT_SOURCE_DIR}/src/fields2cover/route_planning/route_planner_base.cpp")
 endif()
 
+if(NOT F2C_WITH_VISUALIZATION)
+  list(REMOVE_ITEM fields2cover_src
+    "${CMAKE_CURRENT_SOURCE_DIR}/src/fields2cover/utils/visualizer.cpp")
+endif()
+
 add_library(Fields2Cover ${fields2cover_src})
 
 
@@ -111,8 +120,10 @@ target_link_libraries(Fields2Cover
     nlohmann_json::nlohmann_json
     tinyxml2::tinyxml2
     steering_functions
-    matplot
 )
+if(F2C_WITH_VISUALIZATION)
+  target_link_libraries(Fields2Cover PRIVATE matplot)
+endif()
 if(F2C_WITH_ORTOOLS)
   target_link_libraries(Fields2Cover PRIVATE ortools::ortools)
 endif()
@@ -158,7 +169,6 @@ include(cmake/F2CCompilerOptions.cmake)
 f2c_set_compiler_options(Fields2Cover)
 
 
-include(GNUInstallDirs)
 set(F2C_INSTALL_CMAKEDIR ${CMAKE_INSTALL_LIBDIR}/cmake/Fields2Cover)
 
 # colcon.pkg registers this compatibility hook for ROS overlays with an older,
@@ -166,7 +176,11 @@ set(F2C_INSTALL_CMAKEDIR ${CMAKE_INSTALL_LIBDIR}/cmake/Fields2Cover)
 install(FILES cmake/system_dependencies.sh
   DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/fields2cover/hook)
 
-install(TARGETS Fields2Cover steering_functions matplot
+set(f2c_install_targets Fields2Cover steering_functions)
+if(F2C_WITH_VISUALIZATION)
+  list(APPEND f2c_install_targets matplot)
+endif()
+install(TARGETS ${f2c_install_targets}
   EXPORT Fields2CoverTargets
   LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
   ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
@@ -215,9 +229,11 @@ endif()
 #################### tutorials ######################
 #####################################################
 
-if (BUILD_TUTORIALS)
+if(BUILD_TUTORIALS AND F2C_WITH_VISUALIZATION)
   add_subdirectory(tutorials)
-endif(BUILD_TUTORIALS)
+elseif(BUILD_TUTORIALS)
+  message(STATUS "Skipping tutorials: F2C_WITH_VISUALIZATION is OFF")
+endif()
 
 #####################################################
 ######################### swig ######################
@@ -231,7 +247,7 @@ endif(BUILD_PYTHON)
 ######################### test ######################
 #####################################################
 
-if(BUILD_TESTING AND GNUPLOT_FOUND)
+if(BUILD_TESTING AND (NOT F2C_WITH_VISUALIZATION OR GNUPLOT_FOUND))
   find_package(GTest REQUIRED)
   include(CTest)
   enable_testing()
@@ -242,7 +258,7 @@ if(BUILD_TESTING AND GNUPLOT_FOUND)
     add_custom_target(check DEPENDS fields2cover_check)
   endif()
   add_subdirectory(tests)
-endif(BUILD_TESTING AND GNUPLOT_FOUND)
+endif(BUILD_TESTING AND (NOT F2C_WITH_VISUALIZATION OR GNUPLOT_FOUND))
 
 #####################################################
 ######################### docs ######################

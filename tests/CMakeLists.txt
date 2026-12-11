@@ -13,6 +13,11 @@ if(NOT F2C_WITH_ORTOOLS)
     "${CMAKE_CURRENT_SOURCE_DIR}/cpp/route_planning/route_planner_base_test.cpp")
 endif()
 
+if(NOT F2C_WITH_VISUALIZATION)
+  list(REMOVE_ITEM TEST_SOURCES
+    "${CMAKE_CURRENT_SOURCE_DIR}/cpp/utils/visualizer_test.cpp")
+endif()
+
 add_executable(unittests ${TEST_SOURCES})
 
 target_compile_definitions(

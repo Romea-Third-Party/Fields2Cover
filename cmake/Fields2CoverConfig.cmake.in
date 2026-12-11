@@ -1,5 +1,6 @@
 @PACKAGE_INIT@
 
+set(Fields2Cover_WITH_VISUALIZATION @F2C_WITH_VISUALIZATION@)
 set(Fields2Cover_WITH_ORTOOLS @F2C_WITH_ORTOOLS@)
 
 include("${CMAKE_CURRENT_LIST_DIR}/Fields2CoverTargets.cmake")
@@ -14,6 +15,11 @@ if(@F2C_GEOS_FROM_CONFIG@)
   # the exported target links GEOS::geos_c (only when GEOS' CMake config was
   # found at build time; otherwise the plain -lgeos_c flag needs no package)
   find_dependency(GEOS CONFIG REQUIRED)
+endif()
+
+# JSON is a link-only dependency for static Fields2Cover consumers.
+if(@F2C_JSON_FROM_SYSTEM@ AND NOT @BUILD_SHARED_LIBS@)
+  find_dependency(nlohmann_json 3.10.5 CONFIG REQUIRED)
 endif()
 
 # Optional dependencies

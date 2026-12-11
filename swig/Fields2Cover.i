@@ -5,6 +5,7 @@
 %module fields2cover
 %include "fields2cover/config.h"
 %constant bool HAS_ORTOOLS = F2C_WITH_ORTOOLS;
+%constant bool HAS_VISUALIZATION = F2C_WITH_VISUALIZATION;
  %include <std_string.i>
  %include <std_shared_ptr.i>
  %include <stdint.i>
@@ -181,7 +182,9 @@ typedef long unsigned int size_t;
 %include "fields2cover/utils/random.h"
 %include "fields2cover/utils/spline.h"
 %include "fields2cover/utils/parser.h"
+#if F2C_WITH_VISUALIZATION
 %include "fields2cover/utils/visualizer.h"
+#endif
 
 
 %ignore f2c::Transform::generateCoordTransf;
